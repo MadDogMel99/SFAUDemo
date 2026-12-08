@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proposal_Is_Fixed</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()),OR(ISCHANGED(Audit_Assessment__c),ISCHANGED(Field_to_Update__c),ISCHANGED(Proposed_Outcome__c),ISCHANGED(Proposed_Finding_Details__c)))</errorConditionFormula>
+    <errorMessage>The submitted proposal cannot be edited. Create a new update request.</errorMessage>
+</ValidationRule>

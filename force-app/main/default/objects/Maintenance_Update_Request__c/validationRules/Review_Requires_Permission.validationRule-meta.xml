@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_Requires_Permission</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()),ISCHANGED(Decision__c),NOT($Permission.Review_Maintenance_Update_Requests))</errorConditionFormula>
+    <errorMessage>You are not authorised to review maintenance update requests.</errorMessage>
+</ValidationRule>

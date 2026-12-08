@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Parent_Must_Be_Completed</fullName>
+    <active>true</active>
+    <errorConditionFormula>NOT(ISPICKVAL(Audit_Assessment__r.Status__c,&quot;Completed&quot;))</errorConditionFormula>
+    <errorMessage>Update requests can only be submitted or reviewed while the assessment is Completed.</errorMessage>
+</ValidationRule>

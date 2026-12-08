@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Maintenance_Update_Request_Record</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Maintenance_Update_Request__c</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <content>Maintenance_Audit_Assessment_Baseline</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Maintenance_Audit_Assessment__c</pageOrSobjectType>
+    </actionOverrides>
+    <description>Existing-state Maintenance demo. Decision reasons and enhanced history intentionally excluded.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Maintenance</label>
+    <navType>Standard</navType>
+    <tabs>Maintenance_Audit_Assessment__c</tabs>
+    <tabs>Maintenance_Update_Request__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

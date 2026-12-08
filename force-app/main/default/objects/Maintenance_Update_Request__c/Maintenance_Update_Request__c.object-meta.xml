@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
     <actionOverrides>
         <actionName>Accept</actionName>
@@ -155,160 +155,14 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
-    <fields>
-        <fullName>Audit_Assessment__c</fullName>
-        <deleteConstraint>Restrict</deleteConstraint>
-        <label>Audit Assessment</label>
-        <referenceTo>Maintenance_Audit_Assessment__c</referenceTo>
-        <relationshipLabel>Update Requests</relationshipLabel>
-        <relationshipName>Update_Requests</relationshipName>
-        <required>true</required>
-        <trackTrending>false</trackTrending>
-        <type>Lookup</type>
-    </fields>
-    <fields>
-        <fullName>Decision__c</fullName>
-        <label>Decision</label>
-        <required>true</required>
-        <trackTrending>false</trackTrending>
-        <type>Picklist</type>
-        <valueSet>
-            <restricted>true</restricted>
-            <valueSetDefinition>
-                <sorted>false</sorted>
-                <value>
-                    <fullName>Pending</fullName>
-                    <default>true</default>
-                    <label>Pending</label>
-                </value>
-                <value>
-                    <fullName>Approved</fullName>
-                    <default>false</default>
-                    <label>Approved</label>
-                </value>
-                <value>
-                    <fullName>Rejected</fullName>
-                    <default>false</default>
-                    <label>Rejected</label>
-                </value>
-            </valueSetDefinition>
-        </valueSet>
-    </fields>
-    <fields>
-        <fullName>Field_to_Update__c</fullName>
-        <label>Field to Update</label>
-        <required>true</required>
-        <trackTrending>false</trackTrending>
-        <type>Picklist</type>
-        <valueSet>
-            <restricted>true</restricted>
-            <valueSetDefinition>
-                <sorted>false</sorted>
-                <value>
-                    <fullName>Outcome</fullName>
-                    <default>false</default>
-                    <label>Outcome</label>
-                </value>
-                <value>
-                    <fullName>Summary / Finding Details</fullName>
-                    <default>false</default>
-                    <label>Summary / Finding Details</label>
-                </value>
-            </valueSetDefinition>
-        </valueSet>
-    </fields>
-    <fields>
-        <fullName>Proposed_Finding_Details__c</fullName>
-        <label>Proposed Finding Details</label>
-        <length>32768</length>
-        <trackTrending>false</trackTrending>
-        <type>LongTextArea</type>
-        <visibleLines>5</visibleLines>
-    </fields>
-    <fields>
-        <fullName>Proposed_Outcome__c</fullName>
-        <label>Proposed Outcome</label>
-        <required>false</required>
-        <trackTrending>false</trackTrending>
-        <type>Picklist</type>
-        <valueSet>
-            <restricted>true</restricted>
-            <valueSetDefinition>
-                <sorted>false</sorted>
-                <value>
-                    <fullName>Compliant</fullName>
-                    <default>false</default>
-                    <label>Compliant</label>
-                </value>
-                <value>
-                    <fullName>Partially Compliant</fullName>
-                    <default>false</default>
-                    <label>Partially Compliant</label>
-                </value>
-                <value>
-                    <fullName>Non-Compliant</fullName>
-                    <default>false</default>
-                    <label>Non-Compliant</label>
-                </value>
-            </valueSetDefinition>
-        </valueSet>
-    </fields>
-    <fields><fullName>Decision_Reason__c</fullName>
-    <label>Decision Reason</label>
-    <length>32768</length>
-    <trackTrending>false</trackTrending>
-    <type>LongTextArea</type>
-    <visibleLines>4</visibleLines>
-</fields><label>Assessment Update Request</label>
+    <label>Assessment Update Request</label>
     <nameField>
         <displayFormat>UR-{0000}</displayFormat>
         <label>Request Number</label>
         <type>AutoNumber</type>
     </nameField>
     <pluralLabel>Assessment Update Requests</pluralLabel>
-    <searchLayouts />
+    <searchLayouts></searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
-    <validationRules>
-        <fullName>Finding_Proposal_Required</fullName>
-        <active>true</active>
-        <errorConditionFormula>AND(ISPICKVAL(Field_to_Update__c,"Summary / Finding Details"),OR(ISBLANK(Proposed_Finding_Details__c),NOT(ISBLANK(TEXT(Proposed_Outcome__c)))))</errorConditionFormula>
-        <errorMessage>Provide proposed Summary / Finding Details only.</errorMessage>
-    </validationRules>
-    <validationRules>
-        <fullName>New_Request_Is_Pending</fullName>
-        <active>true</active>
-        <errorConditionFormula>AND(ISNEW(),NOT(ISPICKVAL(Decision__c,"Pending")))</errorConditionFormula>
-        <errorMessage>A new request must be Pending.</errorMessage>
-    </validationRules>
-    <validationRules>
-        <fullName>Only_One_Decision</fullName>
-        <active>true</active>
-        <errorConditionFormula>AND(NOT(ISNEW()),ISCHANGED(Decision__c),OR(NOT(ISPICKVAL(PRIORVALUE(Decision__c),"Pending")),ISPICKVAL(Decision__c,"Pending")))</errorConditionFormula>
-        <errorMessage>This request has already been processed. A second decision is not permitted.</errorMessage>
-    </validationRules>
-    <validationRules>
-        <fullName>Outcome_Proposal_Required</fullName>
-        <active>true</active>
-        <errorConditionFormula>AND(ISPICKVAL(Field_to_Update__c,"Outcome"),OR(ISBLANK(TEXT(Proposed_Outcome__c)),NOT(ISBLANK(Proposed_Finding_Details__c))))</errorConditionFormula>
-        <errorMessage>Provide a proposed Outcome only.</errorMessage>
-    </validationRules>
-    <validationRules>
-        <fullName>Parent_Must_Be_Completed</fullName>
-        <active>true</active>
-        <errorConditionFormula>NOT(ISPICKVAL(Audit_Assessment__r.Status__c,"Completed"))</errorConditionFormula>
-        <errorMessage>Update requests can only be submitted or reviewed while the assessment is Completed.</errorMessage>
-    </validationRules>
-    <validationRules>
-        <fullName>Proposal_Is_Fixed</fullName>
-        <active>true</active>
-        <errorConditionFormula>AND(NOT(ISNEW()),OR(ISCHANGED(Audit_Assessment__c),ISCHANGED(Field_to_Update__c),ISCHANGED(Proposed_Outcome__c),ISCHANGED(Proposed_Finding_Details__c)))</errorConditionFormula>
-        <errorMessage>The submitted proposal cannot be edited. Create a new update request.</errorMessage>
-    </validationRules>
-    <validationRules>
-        <fullName>Review_Requires_Permission</fullName>
-        <active>true</active>
-        <errorConditionFormula>AND(NOT(ISNEW()),ISCHANGED(Decision__c),NOT($Permission.Review_Maintenance_Update_Requests))</errorConditionFormula>
-        <errorMessage>You are not authorised to review maintenance update requests.</errorMessage>
-    </validationRules>
     <visibility>Public</visibility>
 </CustomObject>

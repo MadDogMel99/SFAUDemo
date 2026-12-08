@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Finding_Proposal_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(Field_to_Update__c,&quot;Summary / Finding Details&quot;),OR(ISBLANK(Proposed_Finding_Details__c),NOT(ISBLANK(TEXT(Proposed_Outcome__c)))))</errorConditionFormula>
+    <errorMessage>Provide proposed Summary / Finding Details only.</errorMessage>
+</ValidationRule>

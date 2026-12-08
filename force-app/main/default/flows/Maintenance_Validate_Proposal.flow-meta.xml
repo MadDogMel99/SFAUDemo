@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>67.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <customErrors>
+        <name>Invalid_Proposal</name>
+        <label>Invalid Proposal</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <customErrorMessages>
+            <errorMessage>Propose a nonblank value different from the current assessment value.</errorMessage>
+            <isFieldError>false</isFieldError>
+        </customErrorMessages>
+    </customErrors>
+    <decisions>
+        <name>Check_Proposal</name>
+        <label>Check Proposal</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Invalid_Proposal</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Otherwise</defaultConnectorLabel>
+        <rules>
+            <name>Different_Value</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ValidProposal</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Different Value</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>ValidProposal</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(TEXT({!$Record.Field_to_Update__c})=&quot;Outcome&quot;, AND(NOT(ISBLANK(TEXT({!$Record.Proposed_Outcome__c}))), TEXT({!$Record.Proposed_Outcome__c}) &lt;&gt; TEXT({!Parent.Outcome__c})), AND(NOT(ISBLANK(TRIM({!$Record.Proposed_Finding_Details__c}))), {!$Record.Proposed_Finding_Details__c} &lt;&gt; {!Parent.Finding_Details__c}))</expression>
+    </formulas>
+    <interviewLabel>Maintenance - Validate Proposal {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Maintenance - Validate Proposal</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Parent</name>
+        <label>Parent</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Proposal</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Audit_Assessment__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Maintenance_Audit_Assessment__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Parent</targetReference>
+        </connector>
+        <object>Maintenance_Update_Request__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

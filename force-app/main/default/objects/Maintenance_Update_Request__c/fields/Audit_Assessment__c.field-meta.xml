@@ -4,8 +4,9 @@
     <deleteConstraint>Restrict</deleteConstraint>
     <label>Audit Assessment</label>
     <referenceTo>Maintenance_Audit_Assessment__c</referenceTo>
-    <relationshipLabel>History Entries</relationshipLabel>
-    <relationshipName>History_Entries</relationshipName>
+    <relationshipLabel>Update Requests</relationshipLabel>
+    <relationshipName>Update_Requests</relationshipName>
     <required>true</required>
+    <trackTrending>false</trackTrending>
     <type>Lookup</type>
 </CustomField>
