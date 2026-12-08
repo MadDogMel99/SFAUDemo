@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Flow_Update_Gate__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Internal toggle used only by the approval flow to authorise a Completed assessment field update. No field values or history are stored here. Do not grant field edit access.</description>
+    <label>Flow Update Gate</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completed_Changes_Require_Request</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISNEW()),ISPICKVAL(PRIORVALUE(Status__c),&quot;Completed&quot;),OR(ISCHANGED(Outcome__c),ISCHANGED(Finding_Details__c)),NOT(ISCHANGED(Flow_Update_Gate__c)))</errorConditionFormula>
+    <errorMessage>Use Request Update to change a Completed assessment outcome or finding details.</errorMessage>
+</ValidationRule>
