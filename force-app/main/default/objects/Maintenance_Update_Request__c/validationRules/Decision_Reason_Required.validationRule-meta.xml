@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decision_Reason_Required</fullName>
+    <active>true</active>
+    <description>A reason is mandatory when a request is approved or rejected. Blank and whitespace-only values are refused.</description>
+    <errorConditionFormula>AND(NOT(ISNEW()),ISCHANGED(Decision__c),NOT(ISPICKVAL(Decision__c,&quot;Pending&quot;)),LEN(TRIM(Decision_Reason__c))=0)</errorConditionFormula>
+    <errorDisplayField>Decision_Reason__c</errorDisplayField>
+    <errorMessage>Enter a reason for your decision.</errorMessage>
+</ValidationRule>

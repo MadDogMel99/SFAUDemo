@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Update_Request__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The Assessment Update Request that produced this history entry.</description>
+    <label>Update Request</label>
+    <referenceTo>Maintenance_Update_Request__c</referenceTo>
+    <relationshipLabel>Assessment History</relationshipLabel>
+    <relationshipName>Assessment_History_Entries</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

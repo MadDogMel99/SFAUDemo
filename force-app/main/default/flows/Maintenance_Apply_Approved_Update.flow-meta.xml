@@ -8,7 +8,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <defaultConnector>
-            <targetReference>Apply_Finding</targetReference>
+            <targetReference>Log_Finding_History</targetReference>
         </defaultConnector>
         <defaultConnectorLabel>Otherwise</defaultConnectorLabel>
         <rules>
@@ -22,15 +22,31 @@
                 </rightValue>
             </conditions>
             <connector>
-                <targetReference>Apply_Outcome</targetReference>
+                <targetReference>Log_Outcome_History</targetReference>
             </connector>
             <label>Outcome</label>
         </rules>
     </decisions>
+    <description>Applies an approved Assessment Update Request to the parent Audit Assessment. Before the change, writes an Approved Assessment History entry with the field, previous value, new value, reason, approver and time. A failed history write rolls back the approval.</description>
+    <formulas>
+        <name>FindingNewPreview</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.Proposed_Finding_Details__c}, 255)</expression>
+    </formulas>
+    <formulas>
+        <name>FindingPreviousPreview</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!Parent.Finding_Details__c}, 255)</expression>
+    </formulas>
     <formulas>
         <name>NextGate</name>
         <dataType>Boolean</dataType>
         <expression>NOT({!Parent.Flow_Update_Gate__c})</expression>
+    </formulas>
+    <formulas>
+        <name>ReasonPreview</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!$Record.Decision_Reason__c}, 255)</expression>
     </formulas>
     <interviewLabel>Maintenance - Apply Approved Update {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Maintenance - Apply Approved Update</label>
@@ -47,6 +63,170 @@
         </value>
     </processMetadataValues>
     <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Log_Finding_History</name>
+        <label>Log Finding History</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Apply_Finding</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Action_By__c</field>
+            <value>
+                <elementReference>$Record.LastModifiedById</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Action_Date_Time__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Action_Type__c</field>
+            <value>
+                <stringValue>Approved</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Audit_Assessment__c</field>
+            <value>
+                <elementReference>Parent.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Field_Name__c</field>
+            <value>
+                <elementReference>$Record.Field_to_Update__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>New_Value_Preview__c</field>
+            <value>
+                <elementReference>FindingNewPreview</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>New_Value__c</field>
+            <value>
+                <elementReference>$Record.Proposed_Finding_Details__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Previous_Value_Preview__c</field>
+            <value>
+                <elementReference>FindingPreviousPreview</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Previous_Value__c</field>
+            <value>
+                <elementReference>Parent.Finding_Details__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reason_Preview__c</field>
+            <value>
+                <elementReference>ReasonPreview</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reason__c</field>
+            <value>
+                <elementReference>$Record.Decision_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Update_Request__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Maintenance_Assessment_History__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Log_Outcome_History</name>
+        <label>Log Outcome History</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Apply_Outcome</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Action_By__c</field>
+            <value>
+                <elementReference>$Record.LastModifiedById</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Action_Date_Time__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Action_Type__c</field>
+            <value>
+                <stringValue>Approved</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Audit_Assessment__c</field>
+            <value>
+                <elementReference>Parent.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Field_Name__c</field>
+            <value>
+                <elementReference>$Record.Field_to_Update__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>New_Value_Preview__c</field>
+            <value>
+                <elementReference>$Record.Proposed_Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>New_Value__c</field>
+            <value>
+                <elementReference>$Record.Proposed_Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Previous_Value_Preview__c</field>
+            <value>
+                <elementReference>Parent.Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Previous_Value__c</field>
+            <value>
+                <elementReference>Parent.Outcome__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reason_Preview__c</field>
+            <value>
+                <elementReference>ReasonPreview</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Reason__c</field>
+            <value>
+                <elementReference>$Record.Decision_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Update_Request__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Maintenance_Assessment_History__c</object>
+    </recordCreates>
     <recordLookups>
         <name>Parent</name>
         <label>Parent</label>

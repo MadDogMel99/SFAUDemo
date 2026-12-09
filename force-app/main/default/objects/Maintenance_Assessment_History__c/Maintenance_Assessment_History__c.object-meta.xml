@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>The Assessment History object is a read-only audit trail for Audit Assessments. Each entry records an approved or rejected update request with Field Name, Previous Value, New Value, Reason, Action By and Action Date/Time. Entries cannot be edited or deleted. Commonly used for audit traceability.</description>
+    <enableBulkApi>true</enableBulkApi>
+    <enableReports>true</enableReports>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <label>Assessment History</label>
+    <nameField>
+        <displayFormat>HIST-{00000}</displayFormat>
+        <label>History Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>Assessment History</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>

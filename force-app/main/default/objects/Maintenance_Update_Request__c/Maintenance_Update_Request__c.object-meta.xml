@@ -145,6 +145,7 @@
     <allowInChatterGroups>false</allowInChatterGroups>
     <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
+    <description>The Assessment Update Request object holds a proposed change to a Completed audit assessment's Outcome or Summary / Finding Details. Reviewers approve or reject it once, with a mandatory Decision Reason that cannot be edited afterwards. Commonly used for post-completion corrections.</description>
     <enableActivities>false</enableActivities>
     <enableBulkApi>true</enableBulkApi>
     <enableFeeds>false</enableFeeds>

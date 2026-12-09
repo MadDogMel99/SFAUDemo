@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decision_Reason__c</fullName>
+    <description>Reviewer's reason or comment for approving or rejecting this request. Mandatory when the decision is made and fixed afterwards.</description>
+    <inlineHelpText>Why the request was approved or rejected. Set when the decision is submitted and cannot be changed.</inlineHelpText>
+    <label>Decision Reason</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

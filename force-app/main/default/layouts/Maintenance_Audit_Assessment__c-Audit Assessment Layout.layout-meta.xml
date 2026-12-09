@@ -53,9 +53,23 @@
         <fields>NAME</fields>
         <fields>Field_to_Update__c</fields>
         <fields>Decision__c</fields>
+        <fields>Decision_Reason__c</fields>
         <fields>CREATEDBY_USER</fields>
         <fields>CREATED_DATE</fields>
         <relatedList>Maintenance_Update_Request__c.Audit_Assessment__c</relatedList>
+    </relatedLists>
+    <relatedLists>
+        <excludeButtons>New</excludeButtons>
+        <fields>Action_Date_Time__c</fields>
+        <fields>Action_Type__c</fields>
+        <fields>Field_Name__c</fields>
+        <fields>Previous_Value_Preview__c</fields>
+        <fields>New_Value_Preview__c</fields>
+        <fields>Reason_Preview__c</fields>
+        <fields>Action_By__c</fields>
+        <relatedList>Maintenance_Assessment_History__c.Audit_Assessment__c</relatedList>
+        <sortField>Action_Date_Time__c</sortField>
+        <sortOrder>Asc</sortOrder>
     </relatedLists>
     <showEmailCheckbox>false</showEmailCheckbox>
     <showHighlightsPanel>false</showHighlightsPanel>

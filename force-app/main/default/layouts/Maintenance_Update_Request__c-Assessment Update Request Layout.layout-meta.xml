@@ -34,6 +34,10 @@
                 <behavior>Required</behavior>
                 <field>Decision__c</field>
             </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Decision_Reason__c</field>
+            </layoutItems>
         </layoutColumns>
         <style>OneColumn</style>
     </layoutSections>

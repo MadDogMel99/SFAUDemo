@@ -16,7 +16,7 @@
         <type>Flexipage</type>
         <pageOrSobjectType>Maintenance_Audit_Assessment__c</pageOrSobjectType>
     </actionOverrides>
-    <description>Existing-state Maintenance demo. Decision reasons and enhanced history intentionally excluded.</description>
+    <description>Maintenance demo. Captures approval and rejection reasons and keeps a read-only History Tracking log of decisions and field changes.</description>
     <formFactors>Large</formFactors>
     <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
     <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>

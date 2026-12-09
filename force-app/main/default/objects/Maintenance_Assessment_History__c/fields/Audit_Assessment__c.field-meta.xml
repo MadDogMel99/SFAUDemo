@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Audit_Assessment__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The Audit Assessment this history entry belongs to.</description>
+    <label>Audit Assessment</label>
+    <referenceTo>Maintenance_Audit_Assessment__c</referenceTo>
+    <relationshipLabel>History Tracking</relationshipLabel>
+    <relationshipName>Assessment_History_Log</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

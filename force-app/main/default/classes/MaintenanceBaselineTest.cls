@@ -29,6 +29,8 @@ private class MaintenanceBaselineTest {
         if(field=='Outcome') r.Proposed_Outcome__c='Compliant'; else r.Proposed_Finding_Details__c='Revised finding';
         insert as system r; return r;
     }
+    static void decide(Maintenance_Update_Request__c r,String decision) { r.Decision__c=decision; r.Decision_Reason__c='Reason for '+decision; }
+
     static Maintenance_Audit_Assessment__c reload(Id id) { return [SELECT Name,Status__c,Outcome__c,Finding_Details__c,Comments__c FROM Maintenance_Audit_Assessment__c WHERE Id=:id]; }
     static void fails(SObject record,String message) {
         Database.SaveResult result=Database.update(record,false,AccessLevel.SYSTEM_MODE);
@@ -37,22 +39,22 @@ private class MaintenanceBaselineTest {
     @IsTest static void approveOutcomeOnly() {
         System.runAs(persona('reviewer')) {
             Maintenance_Audit_Assessment__c a=assessment(); Maintenance_Update_Request__c r=request(a.Id,'Outcome');
-            r.Decision__c='Approved'; update as system r;
+            decide(r,'Approved'); update as system r;
             a=reload(a.Id); Assert.areEqual('Compliant',a.Outcome__c); Assert.areEqual('Original finding',a.Finding_Details__c);
-            r.Decision__c='Rejected'; fails(r,'A second decision must fail');
+            decide(r,'Rejected'); fails(r,'A second decision must fail');
         }
     }
     @IsTest static void approveFindingOnly() {
         System.runAs(persona('reviewer')) {
             Maintenance_Audit_Assessment__c a=assessment(); Maintenance_Update_Request__c r=request(a.Id,'Summary / Finding Details');
-            r.Decision__c='Approved'; update as system r;
+            decide(r,'Approved'); update as system r;
             a=reload(a.Id); Assert.areEqual('Non-Compliant',a.Outcome__c); Assert.areEqual('Revised finding',a.Finding_Details__c);
         }
     }
     @IsTest static void rejectionPreservesBoth() {
         System.runAs(persona('reviewer')) {
             Maintenance_Audit_Assessment__c a=assessment(); Maintenance_Update_Request__c r=request(a.Id,'Summary / Finding Details');
-            r.Decision__c='Rejected'; update as system r;
+            decide(r,'Rejected'); update as system r;
             a=reload(a.Id); Assert.areEqual('Non-Compliant',a.Outcome__c); Assert.areEqual('Original finding',a.Finding_Details__c);
         }
     }
@@ -62,7 +64,7 @@ private class MaintenanceBaselineTest {
             Assert.isFalse(Schema.sObjectType.Maintenance_Update_Request__c.isUpdateable());
             Assert.isFalse(Schema.sObjectType.Maintenance_Update_Request__c.isCreateable());
             Maintenance_Audit_Assessment__c a=assessment(); Maintenance_Update_Request__c r=request(a.Id,'Outcome');
-            r.Decision__c='Rejected'; fails(r,'An auditor cannot review');
+            decide(r,'Rejected'); fails(r,'An auditor cannot review');
             Assert.areEqual('Pending',[SELECT Decision__c FROM Maintenance_Update_Request__c WHERE Id=:r.Id].Decision__c);
         }
     }
@@ -76,8 +78,8 @@ private class MaintenanceBaselineTest {
             fails(new Maintenance_Audit_Assessment__c(Id=a.Id,Finding_Details__c='Blocked'),'Finalised finding is locked');
             fails(new Maintenance_Audit_Assessment__c(Id=a.Id,Name='Blocked'),'Finalised name is locked');
             fails(new Maintenance_Audit_Assessment__c(Id=a.Id,Status__c='Completed'),'Finalised assessment cannot reopen');
-            r.Decision__c='Approved'; fails(r,'A request raised before finalisation cannot be approved');
-            r.Decision__c='Rejected'; fails(r,'A request raised before finalisation cannot be rejected');
+            decide(r,'Approved'); fails(r,'A request raised before finalisation cannot be approved');
+            decide(r,'Rejected'); fails(r,'A request raised before finalisation cannot be rejected');
             Assert.areEqual('Pending',[SELECT Decision__c FROM Maintenance_Update_Request__c WHERE Id=:r.Id].Decision__c);
             Database.SaveResult created=Database.insert(new Maintenance_Update_Request__c(Audit_Assessment__c=a.Id,Field_to_Update__c='Outcome',Proposed_Outcome__c='Compliant'),false,AccessLevel.SYSTEM_MODE);
             Assert.isFalse(created.isSuccess(),'Cannot submit a request after finalisation');
@@ -106,7 +108,7 @@ private class MaintenanceBaselineTest {
     @IsTest static void blockedApprovalStaysPending() {
         System.runAs(persona('reviewer')) {
             Maintenance_Audit_Assessment__c a=assessment(); Maintenance_Update_Request__c r=request(a.Id,'Outcome');
-            a.Status__c='Finalised'; update a; r.Decision__c='Approved';
+            a.Status__c='Finalised'; update a; decide(r,'Approved');
             fails(r,'Failed approval cannot persist Approved');
             Assert.areEqual('Pending',[SELECT Decision__c FROM Maintenance_Update_Request__c WHERE Id=:r.Id].Decision__c);
             Assert.areEqual('Non-Compliant',reload(a.Id).Outcome__c);

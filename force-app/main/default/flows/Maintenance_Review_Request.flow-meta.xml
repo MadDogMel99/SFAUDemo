@@ -234,6 +234,12 @@
                 <elementReference>Review_Decision</elementReference>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Decision_Reason__c</field>
+            <value>
+                <elementReference>Review_Reason</elementReference>
+            </value>
+        </inputAssignments>
         <object>Maintenance_Update_Request__c</object>
     </recordUpdates>
     <runInMode>SystemModeWithSharing</runInMode>
@@ -277,6 +283,25 @@
                     <stringValue>12</stringValue>
                 </width>
             </styleProperties>
+        </fields>
+        <fields>
+            <name>Review_Reason</name>
+            <fieldText>Reason / comment</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <helpText>&lt;p&gt;Explain why you are approving or rejecting this request. The reason is recorded and cannot be changed.&lt;/p&gt;</helpText>
+            <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <validationRule>
+                <errorMessage>&lt;p&gt;Enter a reason for your decision.&lt;/p&gt;</errorMessage>
+                <formulaExpression>LEN(TRIM({!Review_Reason})) &gt; 0</formulaExpression>
+            </validationRule>
         </fields>
         <nextOrFinishButtonLabel>Submit</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
